@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  swift:
+    name: Swift package tests
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift package tests
+        run: |
+          if [[ -f Package.swift ]]; then
+            swift test
+          else
+            echo 'Package.swift not present yet; no Swift package tests to run.'
+          fi
